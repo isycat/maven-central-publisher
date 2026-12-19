@@ -54,6 +54,8 @@ Pass credentials at publish time via Gradle properties (environment variables or
 
 The reusable workflow `.github/workflows/publish.yml` handles building, signing, uploading, and finalizing the deployment on Sonatype Central.
 
+`.github/workflows/publish-slim.yml` is the same workflow with every job on `ubuntu-slim` (a third of the cost of `ubuntu-latest`; 1 vCPU, 5 GB RAM and a 15-minute job limit). It takes the same inputs and secrets: call it with `uses: isycat/maven-central-publisher/.github/workflows/publish-slim.yml@v1.2`.
+
 ### Single-project (no submodules)
 
 ```yaml
