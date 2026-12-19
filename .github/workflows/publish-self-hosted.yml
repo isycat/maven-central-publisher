@@ -1,6 +1,7 @@
-# publish.yml with every job on ubuntu-slim (1 vCPU, 5 GB RAM, 15-minute job limit) instead of ubuntu-latest.
+# publish.yml with every job on the self-hosted runner, for private callers. Public repos use publish.yml
+# (ubuntu-latest), whose minutes are free for them.
 # Keep the two files identical apart from this header, the name and runs-on.
-name: Reusable Maven Central Publish Workflow (ubuntu-slim)
+name: Reusable Maven Central Publish Workflow (self-hosted)
 
 on:
   workflow_call:
@@ -31,7 +32,7 @@ jobs:
   # Check if the tag push is on the main branch
   check_branch:
     if: github.event_name == 'push'
-    runs-on: ubuntu-slim
+    runs-on: [self-hosted, linux, x64, gcp-spot]
     outputs:
       is_on_main: ${{ steps.check.outputs.is_on_main }}
     steps:
@@ -52,7 +53,7 @@ jobs:
       always() &&
       ((github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
        (github.event_name == 'push' && needs.check_branch.outputs.is_on_main == 'true'))
-    runs-on: ubuntu-slim
+    runs-on: [self-hosted, linux, x64, gcp-spot]
     steps:
       - name: Checkout
         uses: actions/checkout@v4
